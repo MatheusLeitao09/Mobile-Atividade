@@ -1,9 +1,8 @@
 import { StyleSheet, TextInput, View, Text, Image, TouchableOpacity } from 'react-native';
 import React, { useState } from 'react';
 import { SafeAreaView, SafeAreaProvider } from 'react-native-safe-area-context';
-
+import   { Ionicons, FontAwesome } from '@expo/vector-icons';
 const TextInputExample = () => {
-
   const [name, onChangeName] = useState('');
   const [email, onChangeEmail] = useState('');
   const [password, onChangePassword] = useState('');
@@ -43,10 +42,28 @@ const TextInputExample = () => {
           placeholder="Password"
           keyboardType="numeric"
         />
+
+        <View style= {styles.dividerContainer}>
+          <View style={styles.line} />  
+          <Text style={styles.dividerText}>or</Text>
+          <View style={styles.line} />
+        </View>
+
+        <View style = {styles.socialContainer}>
+        <TouchableOpacity style={styles.socialCircle}>
+          <FontAwesome name="facebook" size={24} color="#3b5998" /></TouchableOpacity>
+        <TouchableOpacity style={styles.socialCircle}>
+          <FontAwesome name="google" size={24} color="#db4437" /></TouchableOpacity>
+        <TouchableOpacity style={styles.socialCircle}>
+          <FontAwesome name="instagram" size={24} color="#1da1f2" /></TouchableOpacity>
+        </View>
+
+
         <TouchableOpacity style={styles.button}>
           <Text style={styles.buttonText}>Create an account</Text>
         </TouchableOpacity>
-
+        
+       
         </View>
       </SafeAreaView>
     </SafeAreaProvider>
@@ -75,6 +92,17 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     marginBottom: 20,
   },
+  label: {
+    alignSelf: 'flex-start',
+    fontSize: 16, 
+  },
+
+  inputContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    width: '100%',
+
+  },  
   input: {
     height: 50,
     width: '100%', 
@@ -84,20 +112,39 @@ const styles = StyleSheet.create({
     borderRadius: 10,   
     padding: 10,
   },
+  socialContainer: {
+    flexDirection: 'row', 
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 20,
+    width: '100%',
+  },
+  socialCircle: {
+    width: 45,
+    height: 45,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: '#0099cc',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginHorizontal: 10, 
+    marginTop: 10
+  },
+  
   button: {
     backgroundColor: '#77d4ff',
     width: '100%',
     height: 50,
     borderRadius: 30,
     alignItems: 'center',
-    marginTop: 150,
+    marginTop: 10,
     elevation: 2,
   },
   buttonText: {
     color: '#fff',
-    fontSize: 16,
+    fontSize: 18,
     fontWeight: 'bold',
-    marginTop: 12,
+    marginTop: 1,
   },
 });
 
